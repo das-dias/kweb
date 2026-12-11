@@ -46,7 +46,7 @@ def get_app(fileslocation: Path | str | None = None, editable: bool = False) -> 
     ):
         pass
 
-    app.add_websocket_route("/ws", BrowserLayoutViewServerEndpoint)
+    app.router.add_websocket_route("/ws", BrowserLayoutViewServerEndpoint)
     viewer_router.dependencies.insert(0, Depends(settings))
     app.include_router(viewer_router)
     app.include_router(browser_router)

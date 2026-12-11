@@ -25,9 +25,9 @@ async def file_browser(
         settings.fileslocation.glob("**/*.gds"), settings.fileslocation.glob("**/*.oas")
     )
     return templates.TemplateResponse(
+        request,
         "browser.html",
         {
-            "request": request,
             "folder_files": [
                 file.relative_to(settings.fileslocation) for file in files
             ],

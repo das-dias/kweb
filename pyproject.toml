@@ -13,7 +13,7 @@ classifiers = [
 ]
 dependencies = [
   "klayout >= 0.29.4",
-  "fastapi",
+  "fastapi>=0.108.0",
   "uvicorn[standard]",
   "jinja2",
   "pydantic_extra_types>=2.6.0"
@@ -54,7 +54,7 @@ ipy = [
   "ipywidgets",
   "ipyevents"
 ]
-tests = ["pytest", "pytest-cov"]
+tests = ["pytest", "pytest-cov", "httpx"]
 
 [tool.black]
 exclude = '''  # Specify the files/dirs that should be ignored by the black formatter

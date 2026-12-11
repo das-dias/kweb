@@ -65,13 +65,13 @@ async def show_file(request: Request, layout_params: FileView) -> _TemplateRespo
         url = ws_scheme + (request.url.hostname or "localhost") + root_path
 
     template_params = {
-        "request": request,
         "url": url,
     }
 
     template_params["params"] = layout_params.model_dump(mode="json", exclude_none=True)
 
     return templates.TemplateResponse(
+        request,
         "viewer.html",
         template_params,
     )
